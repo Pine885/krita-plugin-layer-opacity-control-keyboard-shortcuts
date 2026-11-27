@@ -1,65 +1,40 @@
-# Layer Opacity Control v2.1.0
+# Layer Opacity Control v2.2.0
 
-Krita Python plugin. Active-layer opacity +/- configurable percent.
+Adjust layer opacity by a configurable percentage via keyboard shortcuts in Krita 5.x and 6.x.
 
 ## Install
-1. Tools > Scripts > Import Python Plugin from File... -> `layer_opacity_control.zip`
-2. Restart Krita
-3. Settings > Configure Krita > Python Plugin Manager -> enable `Layer Opacity Control`
-4. Restart Krita
-5. Settings > Configure Krita > Keyboard Shortcuts -> search `Layer Opacity Control` -> assign keys
+
+1. **Tools > Scripts > Import Python Plugin from File...** and select `layer_opacity_control.zip`.
+2. Restart Krita.
+3. **Settings > Configure Krita > Python Plugin Manager** — enable **Layer Opacity Control**.
+4. Restart Krita.
+5. **Settings > Configure Krita > Keyboard Shortcuts** — search `Layer Opacity Control` and assign shortcuts.
 
 ## Actions
-| Action | Effect |
+
+| Action | Description |
 |---|---|
-| Increase Layer Opacity | `+increment` |
-| Decrease Layer Opacity | `-increment` |
-| Configure Opacity Increment | dialog: increment + `all_selected_layers` |
+| **Increase Layer Opacity** | Raises opacity by the configured percent (clamped to `100%`). |
+| **Decrease Layer Opacity** | Lowers opacity by the configured percent (clamped to `0%`). |
+| **Configure Opacity Increment** | Opens a dialog to set the step size and multi-layer behavior. |
 
-## Config
-- Path: `<AppDataLocation>/layer_opacity_control/config.json`
+## Behavior & Settings
 
-| Key | Type | Range/Values | Default |
-|---|---|---|---|
-| `increment_percent` | int | `1..100` | `5` |
-| `all_selected_layers` | bool | `true`/`false` | `false` |
+- **Percent snapping:** Current opacity is rounded to the nearest whole percent before applying the step delta.
+- **Multi-layer support:** Applies to the active layer by default, or all selected layers when **Apply to all selected layers** is enabled.
+- **Locked layers:** Skipped automatically; shows a floating message if no unlocked layers change.
+- **Config file:** Stored at `<AppDataLocation>/layer_opacity_control/config.json`.
 
-- Legacy `increment` (1..255) -> `increment_percent` on first read.
-- Cache: in memory.
-- Write: atomic (temp file + `os.replace`).
-
-## Behavior
-| Item | Value |
-|---|---|
-| Opacity clamp | `0..100%` |
-| Percent snap | whole percent before delta |
-| Locked layers | skipped |
-| Multi-layer | `all_selected_layers=true` -> `View.selectedNodes()`; fallback `activeNode()` |
-| Repaint | `setBlendingMode(node.blendingMode())` |
-| No active layer / error | `View.showFloatingMessage()` |
-
-## Files
-- `layer_opacity_control.desktop`
-- `layer_opacity_control/`
-  - `__init__.py`
-  - `layer_opacity_control.py`
-  - `opacity_math.py`
-  - `layer_opacity_control.action`
-  - `layer_opacity_control_manual.html`
-- `build_zip.py`
-- `tests/test_opacity_math.py`
-
-## Commands
-| Task | Command |
-|---|---|
-| Rebuild zip | `python3 build_zip.py` |
-| Run tests | `python3 -m unittest discover -s tests` |
+| Setting | Type | Range | Default | Notes |
+|---|---|---|---|---|
+| `increment_percent` | int | `1..100` | `5` | Legacy `increment` (`1..255`) converts on first read |
+| `all_selected_layers` | bool | `true` / `false` | `false` | Obsolete hold-jump keys are removed on save |
 
 ## Troubleshooting
-| Symptom | Fix |
+
+| Issue | Fix |
 |---|---|
-| Actions missing | enable plugin, restart Krita |
-| Shortcut does nothing | action file not installed, restart Krita |
-| No active layer | select layer |
-| Locked layer | unlock |
-| Group layer no effect | check the group's pass-through and blend settings |
+| Actions don't appear | Enable the plugin in Python Plugin Manager and restart Krita. |
+| Shortcut has no effect | Restart Krita so the `.action` file finishes installing. |
+| Layer won't change | Unlock the layer, or check group pass-through/blend settings on group layers. |
+| No active layer / error | Select a layer in an open document; watch for the on-canvas floating notice. |
