@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Service
+ServiceTypes=Krita/PythonPlugin
+X-KDE-Library=layer_opacity_lean
+X-Python-2-Compatible=false
+Name=Layer Opacity Lean
+Comment=Step the active layer opacity by a fixed percent.

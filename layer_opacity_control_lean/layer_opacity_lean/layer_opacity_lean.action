@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ActionCollection version="2" name="Layer Opacity Lean">
+    <Actions category="Layer Opacity Lean">
+        <text>Layer Opacity Lean</text>
+
+        <Action name="layer_opacity_lean_increase">
+            <icon></icon>
+            <text>Increase Layer Opacity (Lean)</text>
+            <whatsThis>Increases the active layer opacity by the fixed lean step.</whatsThis>
+            <toolTip>Increase Layer Opacity (Lean)</toolTip>
+            <iconText>Increase Layer Opacity (Lean)</iconText>
+            <activationFlags>0</activationFlags>
+            <activationConditions>0</activationConditions>
+            <shortcut></shortcut>
+            <isCheckable>false</isCheckable>
+            <statusTip>Increases layer opacity.</statusTip>
+        </Action>
+
+        <Action name="layer_opacity_lean_decrease">
+            <icon></icon>
+            <text>Decrease Layer Opacity (Lean)</text>
+            <whatsThis>Decreases the active layer opacity by the fixed lean step.</whatsThis>
+            <toolTip>Decrease Layer Opacity (Lean)</toolTip>
+            <iconText>Decrease Layer Opacity (Lean)</iconText>
+            <activationFlags>0</activationFlags>
+            <activationConditions>0</activationConditions>
+            <shortcut></shortcut>
+            <isCheckable>false</isCheckable>
+            <statusTip>Decreases layer opacity.</statusTip>
+        </Action>
+    </Actions>
+</ActionCollection>
